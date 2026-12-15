@@ -42,6 +42,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @keyframes sw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .wv{transform-box:fill-box;transform-origin:50% 95%;animation:wv .7s ease-in-out infinite alternate}
 @keyframes wv{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+.dl,.dr{transition:transform .8s cubic-bezier(.5,0,.3,1)}.open .dl{transform:translateX(-64px)}.open .dr{transform:translateX(64px)}
+.hey g{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.3)}.open .hey g{opacity:1;transform:none;transition:transform .35s cubic-bezier(.3,1.8,.5,1),opacity .1s;transition-delay:.55s}.open .hey .h2{transition-delay:1.35s}
+#home .ui{transition:opacity .3s}.open .ui{opacity:0}
 /* 用餐区 */
 #table{background:#F4F1EA}
 #table .wall{width:100%;height:clamp(170px,30%,250px);flex:none;display:block}
@@ -100,7 +103,7 @@ label{font-weight:700}input{display:block;width:100%;font:inherit;padding:11px 1
 <button class="ic" id="snd" type="button"></button>
 <section id="home">
   <div class="bg" id="shop"></div>
-  <div class="ui"><h1 class="kl">五周年厨房开门啦</h1><p>等菜的时候，来当 Erick 的徒弟，亲手做招牌菜。</p><button class="btn" id="enter">进厨房</button></div>
+  <div class="ui"><h1 class="kl">五周年厨房开门啦</h1><p>来当 Erick 的徒弟，亲手做招牌菜。</p><button class="btn" id="enter">进厨房</button></div>
 </section>
 <section id="table" hidden>
   <div class="wall" id="wall"></div>
@@ -181,11 +184,11 @@ const shopSVG=()=>`<svg viewBox="0 0 390 780" width="100%" height="100%" preserv
  <rect y="267" width="390" height="233" fill="#F0DFE0"/><rect y="267" width="390" height="13" fill="#FFFDF2"/>
  <rect x="36" y="296" width="168" height="196" fill="#FFF3D0"/><path d="M36 420h168v72H36z" fill="#14853C"/><g fill="#DDB85C"><ellipse cx="84" cy="440" rx="36" ry="12"/><ellipse cx="164" cy="452" rx="36" ry="12"/></g><g fill="#B2201C"><path d="M50 444q34 14 68 0v30H50zM130 456q34 14 68 0v36h-68z"/></g>
  <g clip-path="url(#sh)"><g class="shut"><rect x="36" y="296" width="168" height="196" fill="#9895B8"/><path d="${Array.from({length:17},(_,i)=>`M36 ${306+i*11.500}h168`).join('')}" stroke="#7C79A0" stroke-width="3"/><rect x="36" y="484" width="168" height="8" fill="#5E5B80"/></g></g>
- <rect x="212" y="296" width="146" height="196" fill="#FFF6DB"/><rect x="250" y="356" width="90" height="60" fill="#C79A62"/><rect x="262" y="370" width="66" height="34" fill="#8A6236"/><rect x="212" y="420" width="146" height="72" fill="#BFE0C8" opacity=".85"/><path d="M285 296v196" stroke="#222" stroke-width="5"/><path d="M276 366v60M294 366v60" stroke="#222" stroke-width="4"/><rect x="212" y="296" width="146" height="196" fill="none" stroke="#2A2824" stroke-width="5"/>
+ <rect x="212" y="296" width="146" height="196" fill="#FFF6DB"/><rect x="250" y="356" width="90" height="60" fill="#C79A62"/><rect x="262" y="370" width="66" height="34" fill="#8A6236"/><rect x="212" y="420" width="146" height="72" fill="#BFE0C8" opacity=".85"/><clipPath id="dc"><rect x="212" y="296" width="146" height="196"/></clipPath><g clip-path="url(#dc)"><g class="dl"><rect x="212" y="296" width="73" height="196" fill="#CFE6DA" opacity=".72"/><path d="M224 310l34 150M240 306l30 130" stroke="#fff" stroke-width="5" opacity=".6"/><path d="M283 296v196" stroke="#222" stroke-width="4"/><path d="M274 366v60" stroke="#222" stroke-width="5"/></g><g class="dr"><rect x="285" y="296" width="73" height="196" fill="#CFE6DA" opacity=".72"/><path d="M300 310l34 150M316 306l30 130" stroke="#fff" stroke-width="5" opacity=".6"/><path d="M287 296v196" stroke="#222" stroke-width="4"/><path d="M296 366v60" stroke="#222" stroke-width="5"/></g></g><rect x="212" y="296" width="146" height="196" fill="none" stroke="#2A2824" stroke-width="5"/>
  ${lan(66,267)}${lan(326,267,'b')}
- <rect y="492" width="390" height="288" fill="#B88F7C"/><path d="M0 510h390M0 534h390M0 566h390M0 608h390M0 660h390M60 492L-30 720M130 492L92 720M195 492v228M260 492l40 228M330 492l92 228" stroke="#A07766" stroke-width="2.500"/>
+ <rect y="492" width="390" height="288" fill="#B88F7C"/><path d="M0 510h390M0 534h390M0 566h390M0 608h390M0 660h390M0 722h390M60 492L-54 780M130 492L82 780M195 492v288M260 492l50 288M330 492l116 288" stroke="#A07766" stroke-width="2.500"/>
  <ellipse cx="140" cy="592" rx="62" ry="11" fill="rgba(40,20,10,.3)"/><ellipse cx="262" cy="592" rx="52" ry="10" fill="rgba(40,20,10,.3)"/>
- <g transform="translate(40 262) scale(1.04)">${erickG('happy','wave',1)}</g><g transform="translate(176 298) scale(.94)">${amandaG('happy','wave',1)}</g></svg>`;
+ <g transform="translate(40 262) scale(1.04)">${erickG('happy','wave',1)}</g><g transform="translate(176 298) scale(.94)">${amandaG('happy','wave',1)}</g><g class="hey" font-family="ZCOOL KuaiLe,Noto Sans SC,sans-serif" text-anchor="middle" fill="#17150F"><g class="h1"><path d="M44 72h160q20 0 20 20v30q0 20-20 20h-46l-20 26-4-26h-90q-20 0-20-20v-30q0-20 20-20z" fill="#fff" stroke="#17150F" stroke-width="3"/><text x="124" y="102" font-size="27">Hello～</text><text x="124" y="131" font-size="27">Welcome!</text></g><g class="h2"><path d="M252 102h98q18 0 18 18v24q0 18-18 18h-50l-18 24-2-24h-28q-18 0-18-18v-24q0-18 18-18z" fill="#FFD400" stroke="#17150F" stroke-width="3"/><text x="301" y="140" font-size="24">欢迎光临！</text></g></g></svg>`;
 const wallSVG=()=>`<svg viewBox="0 0 390 220" width="100%" height="100%" preserveAspectRatio="xMidYMax slice"><rect width="390" height="220" fill="#F7F5EF"/><rect width="390" height="20" fill="#E4E1D8"/><rect x="60" y="24" width="120" height="6" rx="3" fill="#fff" stroke="#D8D4C8"/><rect x="222" y="24" width="120" height="6" rx="3" fill="#fff" stroke="#D8D4C8"/>
  <rect y="150" width="390" height="70" fill="#14853C"/><rect y="146" width="390" height="6" fill="#0E6A2E"/>
  <g transform="translate(195 64)"><rect x="-80" y="-20" width="160" height="42" fill="#17150F" stroke="#B78A2C" stroke-width="3"/><text y="11" text-anchor="middle" font-family="Noto Serif TC,Songti TC,serif" font-weight="900" font-size="27" letter-spacing="6" fill="#E8C45A">客似雲來</text></g>
@@ -464,7 +467,11 @@ $('#back').onclick=()=>{drawTable();show('table')};
 
 /* 开始 */
 $('#shop').innerHTML=shopSVG();drawTable();
-$('#enter').onclick=()=>{ac();fx.tap();$('#home').classList.add('open');$('#enter').disabled=true;setTimeout(()=>{show('table');$('#enter').disabled=false},matchMedia('(prefers-reduced-motion:reduce)').matches?50:1050)};
+/* 进门：自动门叮咚 + Hello Welcome（就算静音也会响这一次） */
+const bell=(f,d)=>{tone(f,d,1.1,.2,'sine');tone(f*2.01,d,.6,.06,'sine');tone(f*3.02,d,.3,.03,'sine')};
+const greet=()=>{ac();const was=on;on=true;bell(988,.05);bell(784,.42);bell(1175,.85);on=was;try{const sy=window.speechSynthesis;if(!sy)return;sy.cancel();const say=(t,l,p)=>{const u=new SpeechSynthesisUtterance(t);u.lang=l;u.pitch=p;u.rate=1.05;sy.speak(u)};say('Hello! Welcome!','en-US',1.35);say('欢迎光临！','zh-CN',1.3)}catch(e){}};
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+$('#enter').onclick=()=>{greet();$('#snd').hidden=true;$('#home').classList.add('open');$('#enter').disabled=true;setTimeout(()=>{show('table');$('#enter').disabled=false},2700)};
 if(location.hash==='#dev')window.__w={render:f=>{ac();renderSong(f)},get bg(){return bgSrc&&bgSrc.s.playbackRate.value},get run(){return run},get K(){return K},get o(){return[OX,OY]}};
 }
 </script>
